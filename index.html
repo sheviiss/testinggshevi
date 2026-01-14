@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlimParis | Body Sculpting & Wellness</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #D4A373; /* Gold/Champagne */
+            --secondary-color: #F3E5E5; /* Soft Pink */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #fafafa;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--text-dark);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b08255;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        /* --- ABOUT & PHILOSOPHY --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .about-card {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* --- FOUNDER SECTION --- */
+        .founder {
+            background-color: #fff;
+        }
+
+        .founder-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .founder-img-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+        }
+
+        blockquote {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin: 1.5rem 0;
+            line-height: 1.4;
+        }
+
+        cite {
+            font-style: normal;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* --- MISSION & VISION --- */
+        .mv-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .mv-box {
+            background: var(--white);
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* --- VALUES GRID --- */
+        .values {
+            background-color: var(--secondary-color);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .service-item {
+            position: relative;
+            height: 300px;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            overflow: hidden;
+        }
+
+        .service-overlay {
+            background: rgba(0,0,0,0.4);
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 1rem;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid, .mv-container, .services-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">SlimParis</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#founder">Founder</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Achieve Your Ideal Body Shape</h1>
+        <p>Traditional & Modern Body Sculpting</p>
+        <a href="#about" class="btn">Discover More</a>
+    </section>
+
+    <section id="about">
+        <p class="section-subtitle">Pusat Kecantikan</p>
+        <h2 class="section-title">Parisian Elegance Meets Modern Technology</h2>
+        
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Slim Paris is Malaysia's premier destination for body sculpting, offering a unique sanctuary where timeless Parisian elegance meets cutting-edge body transformation. We distinguish ourselves by harmonizing Traditional Realignment Techniques with Modern Technological Innovations.</p>
+                <br>
+                <p>We deliver non-invasive, safe, and effective results without the pain. More than just a slimming centre, Slim Paris is a haven for self-love and empowerment.</p>
+            </div>
+            <div class="about-card">
+                <h3>Our Philosophy</h3>
+                <p><strong>"Figure First, Scale Second"</strong></p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">We move beyond simple weight loss to focus on sculpting graceful body lines, correcting posture, and enhancing natural curves.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder" class="founder">
+        <p class="section-subtitle">The Founder</p>
+        <div class="founder-container">
+            <div class="founder-img-placeholder">
+                <img src="" alt="Dr. Sttanny" style="display:none;"> 
+                <span>Photo</span>
+            </div>
+            <h2>Dr. Sttanny Phong</h2>
+            <blockquote>
+                "Confidence should embark from a holistic view, beginning with your mindset and not solely from a number on a scale."
+            </blockquote>
+            <p>Guided by this principle, Dr. Sttanny embarked on a mission to redefine body sculpting. Her unwavering confidence stems from the transformative power of our services.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="mv-container">
+            <div class="mv-box">
+                <h3>Our Mission</h3>
+                <p>Empowering Women Through Transformation.</p>
+                <p style="font-size: 0.9rem; margin-top:0.5rem; color:#666;">Helping women rediscover confidence through state of the art services.</p>
+            </div>
+            <div class="mv-box">
+                <h3>Our Vision</h3>
+                <p>Leading The Future of Women's Wellness.</p>
+                <p style="font-size: 0.9rem; margin-top:0.5rem; color:#666;">To help women attain their holistic goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" class="values">
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-subtitle">The principles that guide everything we do</p>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <h4>Excellence</h4>
+                <p>Ensuring the highest standards of care in every treatment.</p>
+            </div>
+            <div class="value-card">
+                <h4>Integrity</h4>
+                <p>Guided by honesty and transparency in all we do.</p>
+            </div>
+            <div class="value-card">
+                <h4>Compassion</h4>
+                <p>Supporting your personal journey with empathy and care.</p>
+            </div>
+            <div class="value-card">
+                <h4>Innovation</h4>
+                <p>Leveraging advanced technology for precise sculpting.</p>
+            </div>
+            <div class="value-card">
+                <h4>Empowerment</h4>
+                <p>Inspiring confidence to celebrate your true beauty.</p>
+            </div>
+            <div class="value-card">
+                <h4>Results</h4>
+                <p>Delivering visible, transformative results that exceed expectations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Signature Services</h2>
+        <div class="services-grid">
+            <div class="service-item" style="background-color: #bfa07a;">
+                <div class="service-overlay">
+                    Traditional Realignment Techniques
+                </div>
+            </div>
+            <div class="service-item" style="background-color: #333;">
+                <div class="service-overlay">
+                    Modern Innovation Technology
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; text-align: center;">
+            <h3>Media Talk</h3>
+            <p style="margin-bottom: 1rem;">Watch our latest feature</p>
+            <div style="background: #000; width: 100%; max-width: 600px; height: 340px; margin: 0 auto; display:flex; align-items:center; justify-content:center; color:white;">
+                [Youtube Link Placeholder]
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>SlimParis</h3>
+        <p>Traditional & Modern | Pusat Kecantikan</p>
+        <p>&copy; 2026 Slim Paris. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
